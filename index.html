@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Список задач</title>
+<meta name="claude:search" content="Простой список задач (to-do list) на русском языке. Можно добавлять, отмечать выполненными, редактировать и удалять задачи, фильтровать их по статусу. Есть светлая и тёмная тема; задачи сохраняются в браузере.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Список задач</h1>
+      <div class="sub" id="date"></div>
+    </div>
+    <button class="icon-btn" id="theme" type="button" aria-label="Переключить тему" title="Переключить тему">🌓</button>
+  </header>
+
+  <form class="card" id="form" autocomplete="off">
+    <input type="text" id="input" placeholder="Что нужно сделать?" maxlength="200" aria-label="Новая задача">
+    <button class="add" type="submit">Добавить</button>
+  </form>
+
+  <div class="filters" role="group" aria-label="Фильтр задач">
+    <button class="chip" type="button" data-f="all" aria-pressed="true">Все</button>
+    <button class="chip" type="button" data-f="active" aria-pressed="false">Активные</button>
+    <button class="chip" type="button" data-f="done" aria-pressed="false">Выполненные</button>
+  </div>
+
+  <div class="card"><ul id="list"></ul></div>
+
+  <footer>
+    <span id="count"></span>
+    <button class="clear" id="clear" type="button" hidden>Удалить выполненные</button>
+  </footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
